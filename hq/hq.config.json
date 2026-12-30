@@ -68,7 +68,14 @@
       "gabrielwilliandev",
       "nomi-corporate"
     ],
+    "repositorios": [
+      "anavitoriar/tetris-game"
+    ],
     "maximo": 6,
-    "ajustes": {}
+    "ajustes": {
+      "anavitoriar/tetris-game": {
+        "resumo": "Tetris em Python com threads e semáforos, feito para a matéria de Sistemas Operacionais. Projeto em equipe."
+      }
+    }
   }
 }

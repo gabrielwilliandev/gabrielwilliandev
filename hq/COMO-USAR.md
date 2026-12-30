@@ -31,6 +31,7 @@ No GitHub, `.github/workflows/atualizar-projetos.yml` faz isso todo dia, ou quan
 - `projetos`: os fixos, sempre primeiro. `destaque: true` deixa a faixa maior.
 - `contato.link`: vazio esconde o bloco "Vamos conversar?".
 - `automatico.contas`: contas e organizações onde procurar.
+- `automatico.repositorios`: projetos em contas de outras pessoas, no formato `conta/repositorio`. Não precisam do tópico e entram antes dos marcados. Sem descrição no GitHub, escreva o `resumo` em `ajustes`.
 - `automatico.maximo`: total de projetos na página.
 - `automatico.ajustes`: muda um projeto automático pelo nome do repositório, por exemplo `"meu-repo": {"titulo": "Meu App", "colagem": "celular"}`.
 - Colagens: `nomi`, `calendario`, `robo`, `hospital`, `web`, `codigo`, `jogo`, `celular` e `padrao`.
