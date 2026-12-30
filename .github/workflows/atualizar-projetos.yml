@@ -1,0 +1,33 @@
+name: Atualizar projetos do perfil
+on:
+  schedule:
+    - cron: '17 9 * * *' # todo dia, por volta das 6h de Brasília
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['hq/**', '!hq/projetos.auto.json', '!hq/foto/pagina.json']
+permissions:
+  contents: write
+concurrency:
+  group: atualizar-projetos
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Procurar projetos e montar a página
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node hq/atualizar.mjs
+      - name: Salvar, se algo mudou
+        run: |
+          git add README.md assets/hq hq/projetos.auto.json hq/foto/pagina.json
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza projetos do perfil"
+          git push

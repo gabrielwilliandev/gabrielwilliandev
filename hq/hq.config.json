@@ -1,0 +1,74 @@
+{
+  "usuario": "gabrielwilliandev",
+  "estilo": "recorte",
+  "nome": "Will",
+  "frase": "Engenharia de Software",
+  "descricao": "Estudante de Engenharia de Software e desenvolvedor em formação.",
+  "projetos": [
+    {
+      "titulo": "Nomi",
+      "resumo": "App que organiza a vida acadêmica, com um assistente de IA que entende texto e voz. Em desenvolvimento.",
+      "tecnologias": [
+        "React Native",
+        "C# .NET",
+        "PostgreSQL",
+        "AWS"
+      ],
+      "colagem": "nomi",
+      "imagem": "nomi.svg",
+      "destaque": true,
+      "link": "https://github.com/nomi-corporate"
+    },
+    {
+      "titulo": "Gnosis",
+      "resumo": "Organiza matérias e tarefas na web e avisa das pendências por uma extensão do navegador. Projeto em equipe.",
+      "tecnologias": [
+        "Node.js",
+        "Express",
+        "Supabase",
+        "Docker",
+        "Azure"
+      ],
+      "colagem": "calendario",
+      "link": "https://github.com/gabrielwilliandev/Gnosis-Extension"
+    },
+    {
+      "titulo": "BoBot",
+      "resumo": "Robô que renova sozinho os livros da biblioteca e manda um relatório por e-mail.",
+      "tecnologias": [
+        "Python",
+        "Selenium",
+        "GitHub Actions"
+      ],
+      "colagem": "robo",
+      "link": "https://github.com/gabrielwilliandev/Library-Automation"
+    },
+    {
+      "titulo": "Readmissão Hospitalar",
+      "resumo": "Painel que explora o que influencia a volta de pacientes ao hospital. Projeto em equipe.",
+      "tecnologias": [
+        "Python",
+        "Streamlit",
+        "Pandas",
+        "Plotly"
+      ],
+      "colagem": "hospital",
+      "link": "https://github.com/gabrielwilliandev/analise-readmissao-hospitalar"
+    }
+  ],
+  "contato": {
+    "titulo": "Vamos conversar?",
+    "texto": "Me chama no LinkedIn",
+    "link": "https://www.linkedin.com/in/gabriel-willian-gwdss/"
+  },
+  "automatico": {
+    "ligado": true,
+    "topico": "destaque",
+    "contas": [
+      "gabrielwilliandev",
+      "nomi-corporate"
+    ],
+    "maximo": 6,
+    "ajustes": {}
+  }
+}
