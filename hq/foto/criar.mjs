@@ -1,5 +1,5 @@
 // Cria a abertura realista (precisa do Edge ou Chrome instalado). Uso: node hq/foto/criar.mjs
-import{readFileSync,writeFileSync,existsSync,mkdtempSync,rmSync}from'node:fs';import{execFileSync}from'node:child_process';import{fileURLToPath,pathToFileURL}from'node:url';import{dirname,join}from'node:path';import{tmpdir}from'node:os';import{readdirSync}from'node:fs';import{carregar,chave}from'../config.mjs';import{marca,marcaCss}from'../marca.mjs';
+import{readFileSync,writeFileSync,existsSync,mkdtempSync,rmSync}from'node:fs';import{execFileSync}from'node:child_process';import{fileURLToPath,pathToFileURL}from'node:url';import{dirname,join}from'node:path';import{tmpdir}from'node:os';import{readdirSync}from'node:fs';import{carregar,chave}from'../config.mjs';import{rosto,rostoCss}from'../rosto.mjs';
 const aqui=dirname(fileURLToPath(import.meta.url)),cfg=carregar(),so=process.argv[2],frase=cfg.frase||'Engenharia de Software';
 const nav=[process.env.NAVEGADOR,'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Google/Chrome/Application/chrome.exe','/usr/bin/google-chrome','/usr/bin/chromium','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p=>p&&existsSync(p));if(!nav){console.error('Não achei o Edge nem o Chrome. Informe o caminho na variável NAVEGADOR.');process.exit(1)}
 const SIG=readFileSync(join(aqui,'../arte.mjs'),'utf8').match(/SIG='([^']+)'/)[1];
@@ -28,7 +28,7 @@ const mold=d.moldura.map((m,i)=>`<g class="m" style="--x:${moldura[i].dx}px;--y:
 // imagens de cada letra: 0-3 versões, 4-6 entrada, 7-8 transição da versão 2
 const janela=LOOP/(letras.length+1);let miolo='';
 letras.forEach((l,i)=>{const q=d.letras[i],t0=.1+i*.2,ent=[[0,V],[t0,4],[t0+.13,5],[t0+.27,6],[t0+.42,0]],j=i*janela,p=janela/9;if(i%2)ent.push([t0+.62,1],[t0+.8,3],[t0+1,0]);const lac=[[0,0],[j+p,1],[j+p*2.6,3],[j+p*4,7],[j+p*4.35,8],[j+p*4.7,2],[j+p*6.4,1],[j+p*7.8,0]];miolo+=treme(pilha([...q.v,...q.e,...q.t],l.x,l.y,l.w+P,l.h+P,ent,lac),i)});
-let marcaEstilo='';{const t0=.35+letras.length*.2;miolo+=treme(pilha([...d.gw.v,...d.gw.e],gw.x,gw.y,GW+P,GW+P,[[0,V],[t0,1],[t0+.13,2],[t0+.27,3],[t0+.4,0]])+marca({cx:gw.x,cy:gw.y+3,t:GW*.86,cor:'#F4F1EA',rot:-4,seeds:[7,23]}),7);marcaEstilo=marcaCss(LOOP,f(t0+.5))}
+let marcaEstilo='';{const t0=.35+letras.length*.2;miolo+=treme(pilha([...d.gw.v,...d.gw.e],gw.x,gw.y,GW+P,GW+P,[[0,V],[t0,1],[t0+.13,2],[t0+.27,3],[t0+.4,0]])+rosto({cx:gw.x,cy:gw.y,t:GW*.9,rot:-4}),7);marcaEstilo=rostoCss(f(t0+.5))}
 mini.forEach((l,i)=>{const q=d.mini[i],t0=1.05+letras.length*.06+i*.06,g=pilha(q,l.x,l.y,l.w+P,l.h+P,[[0,V],[t0,0]],q.length>1?[[0,0],[1+(i*1.37)%6,1],[2.3+(i*1.37)%6,0]]:null);miolo+=`<g class="p" style="transform-origin:${f(l.x)}px ${f(l.y)}px;animation-delay:${f(t0)}s">${i%2?treme(g,i):g}</g>`});
 // câmera: começa colada nas letras e recua em saltos
 const cam=[...Array(15)].map((_,i)=>{const t=i/14,e=1-Math.pow(1-t,2.6),z=1.75-.75*e;return `${f(t*100)}%{transform:translate(${f((1-e)*150)}px,${f((1-e)*20)}px) scale(${z.toFixed(3)})}`}).join('');
