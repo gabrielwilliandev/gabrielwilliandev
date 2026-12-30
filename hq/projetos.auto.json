@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "titulo": "Tetris game",
+    "resumo": "Tetris em Python com threads e semáforos, feito para a matéria de Sistemas Operacionais. Projeto em equipe.",
+    "tecnologias": [
+      "Python"
+    ],
+    "colagem": "jogo",
+    "link": "https://github.com/anavitoriar/tetris-game"
+  }
+]
