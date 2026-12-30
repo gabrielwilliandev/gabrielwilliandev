@@ -1,0 +1,20 @@
+// Logo GW em pincel: cada trecho é uma pincelada, para poder ser pintada aos poucos. Funções puras.
+let s=1;const R=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296},r=(a,b)=>a+(b-a)*R();
+const f=n=>String(Math.round(n));
+// fita de largura variável ao longo de uma curva quadrática, com borda irregular
+const fita=(p,q,c,w,{ini=.5,fim=.3,rug=.05,n=16}={})=>{const L=[],M=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t,x=u*u*p[0]+2*u*t*c[0]+t*t*q[0],y=u*u*p[1]+2*u*t*c[1]+t*t*q[1];let dx=2*u*(c[0]-p[0])+2*t*(q[0]-c[0]),dy=2*u*(c[1]-p[1])+2*t*(q[1]-c[1]);const m=Math.hypot(dx,dy)||1;dx/=m;dy/=m;const e=Math.min(1,ini+(1-ini)*t/.12,fim+(1-fim)*(1-t)/.22),h=w/2*e;const a=h*(1+r(-rug,rug)),b=h*(1+r(-rug,rug));L.push(f(x-dy*a)+' '+f(y+dx*a));M.unshift(f(x+dy*b)+' '+f(y-dx*b))}return'M'+L.concat(M).join('L')+'Z'};
+// pincelada: miolo cheio, cerdas nas beiradas, falhas e riscos soltos
+const pinc=(a,b,w,o={})=>{const dx=b[0]-a[0],dy=b[1]-a[1],m=Math.hypot(dx,dy),ux=dx/m,uy=dy/m,nx=-uy,ny=ux,cv=(o.cv||0)*m;const pt=(t,k)=>[a[0]+dx*t+nx*k,a[1]+dy*t+ny*k],mid=(k)=>[(a[0]+b[0])/2+nx*(cv*2+k),(a[1]+b[1])/2+ny*(cv*2+k)];
+const c=[fita(a,b,mid(0),w*.8,{ini:o.ini??.75,fim:o.fim??.5,rug:.045})],neg=[],fin=[];
+for(let i=0;i<7;i++){const k=(i%2?1:-1)*w*r(.3,.5),t0=r(-.05,.22),t1=r(.72,1.07);c.push(fita(pt(t0,k),pt(o.pt?Math.min(t1,r(.7,.97)):t1,k*(o.pt?r(.15,.5):r(.8,1.05))),mid(k*(o.pt?.8:1)),w*r(.07,.2),{ini:.3,fim:.15,rug:.12}))}
+for(let i=0;i<(o.neg??5);i++){const k=w*r(-.36,.36),t0=r(.3,.75),t1=t0+r(.12,.35);neg.push(fita(pt(t0,k),pt(Math.min(1.1,t1),k),pt((t0+t1)/2,k+r(-3,3)),w*r(.018,.05),{ini:.1,fim:.1,rug:.3,n:8}))}
+for(let i=0;i<(o.fin??3);i++){const k=(R()<.5?1:-1)*w*r(.5,.74);fin.push(fita(pt(r(-.08,.3),k),pt(r(.6,1.12),k*(o.pt?r(.3,.7):r(.7,1.1))),mid(k*r(.9,1.15)),r(2.5,6),{ini:.2,fim:.1,rug:.2}))}return{c,neg,fin}};
+const SEG=[ // de, para, largura
+[[672,190],[925,340],120,{ini:.95,fim:.02,cv:-.03,pt:1}],[[700,186],[428,172],134,{cv:.02}],[[462,162],[220,352],138,{}],[[239,318],[210,546],138,{}],[[204,496],[384,850],138,{fim:.1,pt:1}],
+[[352,830],[528,262],128,{ini:.35,fim:.06,pt:1,neg:4}],[[506,390],[640,770],122,{ini:.6}],[[628,690],[668,985],104,{ini:.9,fim:.03,neg:3,pt:1}],[[630,790],[812,548],120,{}],[[800,600],[800,404],108,{fim:.8}],[[632,432],[985,386],98,{ini:.7,fim:.03,pt:1}]];
+const anel=(seed)=>{s=seed;let c='';const P=(a,R)=>[512+R*Math.cos(a),530+R*Math.sin(a)];for(let i=0;i<62;i++){const a=r(0,6.283),d=r(.35,.95),R0=i<20?r(466,486):r(446,504),R1=R0+r(-16,16);if(Math.abs(Math.sin((a+d/2+.35)/2))<.2)continue;const m=P(a+d/2,(R0+R1)/2/Math.cos(d/2));c+=fita(P(a,R0),P(a+d,R1),m,i<20?r(12,30):r(2.5,7),{ini:.15,fim:.08,rug:.07,n:40})}return c};
+const camadas=seed=>{s=seed;return SEG.map(([a,b,w,x])=>{const p=pinc(a,b,w,x);return{c:p.c.join(''),l:p.fin.join(''),n:p.neg.join('')}})};
+// ciclo: segundos entre uma pintura e outra; t0: quando começa. Parada (sem animação), aparece inteira.
+export const marcaCss=(ciclo,t0=0)=>[...Array(12)].map((_,i)=>`@keyframes q${i}{0%{opacity:0}${(1+i*.11/ciclo*100).toFixed(2)}%,100%{opacity:1}}.q${i}{animation:q${i} ${ciclo}s step-end ${t0}s infinite backwards}`).join('')+'@keyframes fa{0%,100%{opacity:1}50%{opacity:0}}@keyframes fb{0%,100%{opacity:0}50%{opacity:1}}.fa{animation:fa .9s step-end infinite}.fb{opacity:0;animation:fb .9s step-end infinite}';
+export const marca=({cx,cy,t,cor,rot=0,comAnel=false,seeds=[7],id='gw'})=>{const z=t/1024,corpo=seeds.map((sd,k)=>{const q=camadas(sd);return`<g${seeds.length>1?` class="${k?'fb':'fa'}"`:''}><mask id="${id}${k}" maskUnits="userSpaceOnUse" x="-50" y="-50" width="1150" height="1150"><path d="M-50-50h1150v1150h-1150z" fill="#fff"/><path fill="#000" d="${q.map(p=>p.n).join('')}"/></mask><g mask="url(#${id}${k})">${q.map((p,i)=>`<path class="q${i}" d="${p.c}${p.l}"/>`).join('')}</g></g>`}).join('');
+return`<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${z.toFixed(4)}) translate(${comAnel?'-512 -530':'-560 -545'})" fill="${cor}">${comAnel?`<path class="q11" d="${anel(5)}"/><g transform="translate(80 88) scale(.84)">${corpo}</g>`:corpo}</g>`};

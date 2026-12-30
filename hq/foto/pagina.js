@@ -60,6 +60,6 @@ async function paginaToda(cfg){await fontesProntas();const out={};
   const e=dq?1.3:1,col=await camadas((COLAGEM[p.colagem]||COLAGEM.padrao)(cfg.imagens[i]),dq?814:890,(h-232*e)/2,e,30+i*13);out.projetos.push(await faixa(h,s,30+i*13,[...num,...col]))}
  {nmk=0;sd=99;const c=cfg.contato,T=c.titulo.toUpperCase(),k=Math.min(1,760/palavra(T,0,0,74).w);sd=99;const q=palavra(T,78,50,74*k);let bh=34;while(mede(c.texto,RW,bh,'bold')>560&&bh>16)bh--;const bw=mede(c.texto,RW,bh,'bold')+64;
   const bot=apara(await imprime('<g transform="rotate(-1 80 180)">'+peca(ret(84,154,bw,68,4),INK,{sobre:txt(c.texto,116,154+34+bh*.35,bh,RW,'#F6EEDF','bold')})+'</g>',0,0,900,276,77)),gwA=[];
-  for(const[i,o]of[{papel:C.mag,forma:'rasgo',c1:'#EDE5D6',est:'sombra',c2:'#2a1238'},{papel:'#25B4C4',pad:'malha',forma:'reto',c1:INK},{papel:'#EDE5D6',forma:'silhueta',c1:'url(#g1)'}].entries())gwA.push(await solta({x:972,y:38,o:{...o,w:200,h:200,rot:rr(-5,5)}},'g'+i));
+  gwA.push(await solta({x:972,y:38,o:{papel:'#EDE5D6',forma:'rasgo',vazio:1,w:200,h:200,rot:3}},'gw'));
   out.contato=await faixa(276,peca([[40,30],[460,20],[884,30],[890,140],[876,246],[450,254],[44,246],[50,140]],C.rosa,{rasgo:1,pad:'ondul'})+fitinha(872,38,104,34,C.azul),77,[...await letreiro(q.o,1),{u:sai(bot.c,.8),x:f(bot.x/Z),y:f(bot.y/Z),w:f(bot.c.width/Z),h:f(bot.c.height/Z),c:'chama',d:0,o:[f(84+bw/2),188],f:[]},...gwA])}
  return out}
